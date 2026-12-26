@@ -79,7 +79,7 @@
   --c-wrap: 72rem;
   --c-measure: 44rem;
   --c-gutter: 1.25rem;    /* horizontal page margin, applied to body */
-  --c-rail-main: 56rem;   /* centered content column when the page has a .c-rail */
+  --c-rail-main: 56rem;   /* centered content column inside the required .c-rail */
   --c-rail-w: 15rem;      /* rail width parked in the right margin */
 
   /* motion */
@@ -90,28 +90,28 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --c-bg: #0f1114;
-  --c-bg-elev: #171a1f;
-  --c-bg-sunken: #121419;
-  --c-bg-inset: #1d2127;
-  --c-ink: #e8eaed;
-  --c-ink-soft: #b4bac3;
-  --c-ink-mute: #8a919c;
-  --c-line: #262b32;
-  --c-line-strong: #3a414b;
-  --c-accent: #8ba3f6;
-  --c-accent-fg: #0f1114;
-  --c-accent-soft: #1b2440;
+  --c-bg: #171717;
+  --c-bg-elev: #202020;
+  --c-bg-sunken: #121212;
+  --c-bg-inset: #292929;
+  --c-ink: #ededed;
+  --c-ink-soft: #bcbcbc;
+  --c-ink-mute: #909090;
+  --c-line: #333333;
+  --c-line-strong: #4b4b4b;
+  --c-accent: #d3d3d3;
+  --c-accent-fg: #171717;
+  --c-accent-soft: #2a2a2a;
   --c-ok: #57cc8d;
   --c-ok-soft: #12281c;
   --c-warn: #e3b643;
   --c-warn-soft: #2b2313;
   --c-danger: #f2837a;
   --c-danger-soft: #2c1715;
-  --c-info: #63c4dd;
-  --c-info-soft: #10262e;
-  --c-code-bg: #1b1e24;
-  --c-code-ink: #d6dae0;
+  --c-info: #c2c2c2;
+  --c-info-soft: #242424;
+  --c-code-bg: #1e1e1e;
+  --c-code-ink: #dedede;
   --c-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --c-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
   --c-shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
@@ -120,28 +120,28 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --c-bg: #0f1114;
-    --c-bg-elev: #171a1f;
-    --c-bg-sunken: #121419;
-    --c-bg-inset: #1d2127;
-    --c-ink: #e8eaed;
-    --c-ink-soft: #b4bac3;
-    --c-ink-mute: #8a919c;
-    --c-line: #262b32;
-    --c-line-strong: #3a414b;
-    --c-accent: #8ba3f6;
-    --c-accent-fg: #0f1114;
-    --c-accent-soft: #1b2440;
+    --c-bg: #171717;
+    --c-bg-elev: #202020;
+    --c-bg-sunken: #121212;
+    --c-bg-inset: #292929;
+    --c-ink: #ededed;
+    --c-ink-soft: #bcbcbc;
+    --c-ink-mute: #909090;
+    --c-line: #333333;
+    --c-line-strong: #4b4b4b;
+    --c-accent: #d3d3d3;
+    --c-accent-fg: #171717;
+    --c-accent-soft: #2a2a2a;
     --c-ok: #57cc8d;
     --c-ok-soft: #12281c;
     --c-warn: #e3b643;
     --c-warn-soft: #2b2313;
     --c-danger: #f2837a;
     --c-danger-soft: #2c1715;
-    --c-info: #63c4dd;
-    --c-info-soft: #10262e;
-    --c-code-bg: #1b1e24;
-    --c-code-ink: #d6dae0;
+    --c-info: #c2c2c2;
+    --c-info-soft: #242424;
+    --c-code-bg: #1e1e1e;
+    --c-code-ink: #dedede;
     --c-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --c-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
     --c-shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
@@ -1043,10 +1043,40 @@ h3:hover .c-hlink,
   font-weight: 600;
 }
 
-/* Mini rail (below 92rem): the rail leaves the flow and becomes a thin strip
-   of tick marks on the right edge. Hover or keyboard focus opens the full TOC
-   as a popup. Above 92rem the wide rail in .c-rail replaces this strip. */
+.c-rail-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--c-space-2);
+  min-width: 1.75rem;
+  height: 1.75rem;
+  margin: 0 0 var(--c-space-2);   /* left-aligned with the rail links */
+  padding: 0 var(--c-space-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--c-radius-sm);
+  background: var(--c-bg-elev);
+  color: var(--c-ink-soft);
+  font: inherit;
+  font-size: var(--c-text-xs);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.c-rail-toggle:hover { color: var(--c-ink); border-color: var(--c-line-strong); }
+.c-rail-toggle-icon { font-size: var(--c-text-sm); }
+.c-toc-rail.is-collapsed .c-toc-title,
+.c-toc-rail.is-collapsed ol { display: none; }
+.c-toc-rail.is-collapsed .c-rail-toggle { margin-bottom: 0; }
+
+/* Mini rail (below 92rem): a thin strip of section ticks stays at the right
+   edge. Hover or keyboard focus opens its labels. The Hide/Show button remains
+   available when links are collapsed. Above 92rem the full rail replaces it. */
 @media (max-width: 91.99rem) {
+  /* The fixed tick strip covers ~2rem at the right edge: reserve that room so
+     it never overlaps content. */
+  body:has(.c-rail) { padding-right: calc(var(--c-gutter) + 1.75rem); }
+
   .c-rail-side .c-toc-rail {
     position: fixed;
     right: 0.3rem;
@@ -1080,6 +1110,18 @@ h3:hover .c-hlink,
     margin: 0;
     padding: 0;
   }
+
+  .c-rail-side .c-toc-rail .c-rail-toggle {
+    width: 1.5rem;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    margin: 0 auto 0.2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .c-rail-side .c-toc-rail .c-rail-toggle-label { display: none; }
 
   /* Collapsed: only the tick shows, the label stays hidden.
      The link keeps a 24px+ hit area; only the tick paint is small. */
@@ -1129,8 +1171,8 @@ h3:hover .c-hlink,
   }
 
   /* Popup open: show labels, panel background, and the tick on each row. */
-  .c-rail-side .c-toc-rail:hover,
-  .c-rail-side .c-toc-rail:focus-within {
+  .c-rail-side .c-toc-rail:not(.is-collapsed):hover,
+  .c-rail-side .c-toc-rail:not(.is-collapsed):focus-within {
     width: min(17rem, calc(100vw - 2rem));
     padding: var(--c-space-3) var(--c-space-4);
     background: var(--c-bg-elev);
@@ -1138,14 +1180,14 @@ h3:hover .c-hlink,
     box-shadow: var(--c-shadow-lg);
   }
 
-  .c-rail-side .c-toc-rail:hover .c-toc-title,
-  .c-rail-side .c-toc-rail:focus-within .c-toc-title {
+  .c-rail-side .c-toc-rail:not(.is-collapsed):hover .c-toc-title,
+  .c-rail-side .c-toc-rail:not(.is-collapsed):focus-within .c-toc-title {
     display: block;
     margin-bottom: var(--c-space-2);
   }
 
-  .c-rail-side .c-toc-rail:hover a,
-  .c-rail-side .c-toc-rail:focus-within a {
+  .c-rail-side .c-toc-rail:not(.is-collapsed):hover a,
+  .c-rail-side .c-toc-rail:not(.is-collapsed):focus-within a {
     height: auto;
     line-height: 1.45;
     padding: 0.2em 1.2em 0.2em 0.25em;
@@ -1153,13 +1195,13 @@ h3:hover .c-hlink,
     color: var(--c-ink-mute);
   }
 
-  .c-rail-side .c-toc-rail:hover a:hover,
-  .c-rail-side .c-toc-rail:focus-within a:hover {
+  .c-rail-side .c-toc-rail:not(.is-collapsed):hover a:hover,
+  .c-rail-side .c-toc-rail:not(.is-collapsed):focus-within a:hover {
     color: var(--c-ink);
   }
 
-  .c-rail-side .c-toc-rail:hover a.is-active,
-  .c-rail-side .c-toc-rail:focus-within a.is-active {
+  .c-rail-side .c-toc-rail:not(.is-collapsed):hover a.is-active,
+  .c-rail-side .c-toc-rail:not(.is-collapsed):focus-within a.is-active {
     color: var(--c-accent);
   }
 }
@@ -1259,11 +1301,14 @@ h3:hover .c-hlink,
   color: var(--c-accent);
 }
 
+/* max-content: body is a flex column (.c-page > * stretches children); a fixed
+   anchor would stretch to full width and cover the page bottom. */
 .c-top {
   position: fixed;
   right: var(--c-space-4);
   bottom: var(--c-space-4);
   z-index: 30;
+  width: max-content;
   display: inline-flex;
   align-items: center;
   gap: 0.4em;

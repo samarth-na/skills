@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Optional diagnostic for @html output.
+"""Check an @html page before delivery.
 
 Usage: python3 check.py FILE.html [FILE2.html ...]
 
@@ -10,11 +10,13 @@ Flags common markup issues in one run:
     <style> blocks or in this skill's styles/*.css;
   - exactly one <h1>, and it matches the <title>;
   - every href="#..." anchor resolves to an id that exists;
+  - every page has the required rail and Hide/Show control markup;
   - <pre> content is escaped (no raw <, >, or bare &);
   - no external loadable assets (src, <link>, @import, url()); http(s) in
     anchor hrefs is fine, citations load nothing.
 
-Exits 0 on pass, 1 on any finding. Optional only, not a delivery gate.
+Exits 0 on pass, 1 on any finding. This check does not prove behavior,
+offline use, visual quality, or accessibility.
 """
 import re
 import sys
@@ -76,7 +78,9 @@ def main(paths):
         issues.extend(f"[TAG] {e}" for e in p.errors)
 
         used = set()
+        markup_classes = set()
         for attr in re.findall(r'class="([^"]+)"', text):
+            markup_classes |= set(attr.split())
             used |= set(attr.split())
         for sel in re.findall(r"['\"]\.((?:c-)[a-z0-9- ]+)['\"]", text):
             used |= set(sel.split())
@@ -97,6 +101,46 @@ def main(paths):
         for a in sorted(set(re.findall(r'href="#([^"]+)"', text))):
             if a not in ids:
                 issues.append(f"[ANCHOR] href=\"#{a}\" has no matching id")
+
+        for required in ("c-rail", "c-rail-main", "c-rail-side", "c-toc-rail"):
+            if required not in markup_classes:
+                issues.append(f"[NAV] missing required .{required} markup")
+
+        rail_main = re.search(
+            r'<main\b(?=[^>]*\bid="main")(?=[^>]*\bclass="[^"]*\bc-rail-main\b)[^>]*>',
+            text)
+        if not rail_main:
+            issues.append('[NAV] use <main id="main" class="c-rail-main">')
+
+        rail_nav = re.search(
+            r'<nav\b(?=[^>]*\bclass="[^"]*\bc-toc-rail\b[^"]*")[^>]*>(.*?)</nav>',
+            text, re.S)
+        if rail_nav:
+            toggle = re.search(
+                r'<button\b(?=[^>]*\bclass="[^"]*\bc-rail-toggle\b[^"]*")[^>]*>',
+                rail_nav.group(1), re.S)
+            if not toggle:
+                issues.append("[NAV] rail needs a Hide/Show navigation button")
+            else:
+                control = re.search(r'aria-controls="([^"]+)"', toggle.group())
+                if not control:
+                    issues.append("[NAV] rail toggle needs aria-controls")
+                else:
+                    list_pattern = (
+                        rf'<(?:ol|ul)\b(?=[^>]*\bid="{re.escape(control.group(1))}")[^>]*>'
+                    )
+                    controlled_list = re.search(list_pattern, text)
+                    if control.group(1) not in ids or not controlled_list:
+                        issues.append(
+                            f"[NAV] aria-controls=\"{control.group(1)}\" must target a list")
+                    elif re.search(r'\bhidden\b', controlled_list.group()):
+                        issues.append("[NAV] rail links must be visible on page load")
+                if not re.search(r'aria-expanded="true"', toggle.group()):
+                    issues.append("[NAV] rail links must be expanded on page load")
+                if not re.search(r'aria-label="[^"]+"', toggle.group()):
+                    issues.append("[NAV] rail toggle needs an accessible label")
+        elif "c-toc-rail" in markup_classes:
+            issues.append("[NAV] section navigation must use a <nav> element")
 
         tables = len(re.findall(r"<table[\s>]", text))
         wraps = len(re.findall(r"c-table-wrap", text))

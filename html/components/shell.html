@@ -33,7 +33,7 @@
       /* ==== PASTE styles/base.css (then a skin, if any) VERBATIM HERE ==== */
     </style>
   </head>
-  <body class="c-page">
+  <body class="c-page" id="top">
     <a class="c-skip" href="#main">Skip to content</a>
 
     <!-- header -->
@@ -50,10 +50,28 @@
       </div>
     </header>
 
-    <!-- main -->
-    <main class="c-wrap c-section" id="main">
-      <!-- content sections go here -->
-    </main>
+    <!-- The rail is required. Keep its links in sync with section ids. -->
+    <div class="c-rail">
+      <main class="c-rail-main c-section--flush-top" id="main">
+        <!-- Add the page's sections here. Give each section a stable id. -->
+        <section class="c-section" id="overview">
+          <h2>Overview</h2>
+          <p>Replace this text with the page content.</p>
+        </section>
+      </main>
+      <aside class="c-rail-side">
+        <nav class="c-toc-rail c-rail-sticky" aria-label="Section navigation">
+          <button class="c-rail-toggle" type="button" aria-controls="page-sections" aria-expanded="true" aria-label="Hide navigation" title="Hide navigation">
+            <span class="c-rail-toggle-icon" aria-hidden="true">−</span>
+            <span class="c-rail-toggle-label">Hide</span>
+          </button>
+          <span class="c-toc-title">On this page</span>
+          <ol id="page-sections">
+            <li><a href="#overview">Overview</a></li>
+          </ol>
+        </nav>
+      </aside>
+    </div>
 
     <!-- footer -->
     <footer class="c-section c-section--tight">
@@ -72,16 +90,52 @@
       (function () {
         var root = document.documentElement;
         var btn = document.getElementById("cTheme");
-        if (!btn) return;
-        function sync() {
-          btn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
-        }
-        btn.addEventListener("click", function () {
-          root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-          try { localStorage.setItem("c-theme", root.dataset.theme); } catch (e) {}
+        if (btn) {
+          function sync() {
+            btn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+          }
+          btn.addEventListener("click", function () {
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem("c-theme", root.dataset.theme); } catch (e) {}
+            sync();
+          });
           sync();
+        }
+
+        document.querySelectorAll(".c-rail-toggle").forEach(function (toggle) {
+          var list = document.getElementById(toggle.getAttribute("aria-controls"));
+          var nav = toggle.closest(".c-toc-rail");
+          if (!list || !nav) return;
+          toggle.addEventListener("click", function () {
+            var expanded = toggle.getAttribute("aria-expanded") === "true";
+            toggle.setAttribute("aria-expanded", String(!expanded));
+            toggle.setAttribute("aria-label", expanded ? "Show navigation" : "Hide navigation");
+            toggle.setAttribute("title", expanded ? "Show navigation" : "Hide navigation");
+            toggle.querySelector(".c-rail-toggle-icon").textContent = expanded ? "+" : "−";
+            toggle.querySelector(".c-rail-toggle-label").textContent = expanded ? "Show" : "Hide";
+            list.hidden = expanded;
+            nav.classList.toggle("is-collapsed", expanded);
+          });
         });
-        sync();
+
+        var links = document.querySelectorAll('.c-toc-rail a[href^="#"]');
+        if (links.length && window.IntersectionObserver) {
+          var map = {};
+          links.forEach(function (link) {
+            map[link.getAttribute("href").slice(1)] = link;
+          });
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              links.forEach(function (link) { link.classList.remove("is-active"); });
+              if (map[entry.target.id]) map[entry.target.id].classList.add("is-active");
+            });
+          }, { rootMargin: "-10% 0px -70% 0px" });
+          Object.keys(map).forEach(function (id) {
+            var section = document.getElementById(id);
+            if (section) observer.observe(section);
+          });
+        }
       })();
     </script>
 
@@ -109,9 +163,9 @@
 <!-- Long-form document: eyebrow + title + subtitle + meta row -->
 <header class="c-header">
   <div class="c-wrap">
-    <span class="c-eyebrow">Production report</span>
-    <h1 class="c-title">Cloud Workspace — Production Finalization</h1>
-    <p class="c-subtitle">Why earlier production passes failed and how the deployment was verified.</p>
+    <span class="c-eyebrow">Project notes</span>
+    <h1 class="c-title">Cloud Workspace — Deployment Notes</h1>
+    <p class="c-subtitle">How the deployment was prepared and verified.</p>
     <div class="c-meta">
       <span>Compiled from session and git history</span>
       <span>August 23, 2026</span>

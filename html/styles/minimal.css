@@ -1,0 +1,279 @@
+/* html-skill: skin
+   minimal.css — flat surfaces, hairlines, tight measure.
+   Paste after base.css. Never edit the pasted copy.
+   Markup and class names are unchanged. */
+
+:root {
+  /* A narrower document column and a shorter reading line. */
+  --c-wrap: 54rem;
+  --c-measure: 40rem;
+  --c-gutter: clamp(1.1rem, 4vw, 2rem);
+
+  /* The side rail keeps the same content column as the rest of the page. */
+  --c-rail-main: var(--c-wrap);
+
+  /* Frames stay nearly square; only evidence blocks keep a soft corner. */
+  --c-radius-sm: 3px;
+  --c-radius-md: 6px;
+  --c-radius-lg: 10px;
+}
+
+/* Dark stays neutral: no blue cast in surfaces, lines, or the accent. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --c-bg: #171717;
+  --c-bg-elev: #202020;
+  --c-bg-sunken: #121212;
+  --c-bg-inset: #292929;
+
+  --c-ink: #ededed;
+  --c-ink-soft: #bcbcbc;
+  --c-ink-mute: #909090;
+
+  --c-line: #333333;
+  --c-line-strong: #4b4b4b;
+
+  --c-accent: #d3d3d3;
+  --c-accent-fg: #171717;
+  --c-accent-soft: #2a2a2a;
+
+  --c-ok: #7ecb92;
+  --c-ok-soft: #16241a;
+  --c-warn: #dcb45a;
+  --c-warn-soft: #262013;
+  --c-danger: #e38d84;
+  --c-danger-soft: #2a1715;
+  --c-info: #c2c2c2;
+  --c-info-soft: #242424;
+
+  --c-code-bg: #1e1e1e;
+  --c-code-ink: #dcdcdc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --c-bg: #171717;
+    --c-bg-elev: #202020;
+    --c-bg-sunken: #121212;
+    --c-bg-inset: #292929;
+
+    --c-ink: #ededed;
+    --c-ink-soft: #bcbcbc;
+    --c-ink-mute: #909090;
+
+    --c-line: #333333;
+    --c-line-strong: #4b4b4b;
+
+    --c-accent: #d3d3d3;
+    --c-accent-fg: #171717;
+    --c-accent-soft: #2a2a2a;
+
+    --c-ok: #7ecb92;
+    --c-ok-soft: #16241a;
+    --c-warn: #dcb45a;
+    --c-warn-soft: #262013;
+    --c-danger: #e38d84;
+    --c-danger-soft: #2a1715;
+    --c-info: #c2c2c2;
+    --c-info-soft: #242424;
+
+    --c-code-bg: #1e1e1e;
+    --c-code-ink: #dcdcdc;
+  }
+}
+
+body { line-height: 1.72; }
+
+/* ---- Page chrome ---- */
+
+.c-header {
+  border-bottom: 0;
+  padding-block: var(--c-space-8) var(--c-space-5);
+}
+.c-eyebrow { font-size: 0.6875rem; letter-spacing: 0.16em; }
+.c-title { font-weight: 700; letter-spacing: -0.032em; }
+.c-subtitle {
+  max-width: 34rem;
+  font-size: var(--c-text-md);
+  color: var(--c-ink-mute);
+}
+.c-meta { font-size: var(--c-text-xs); margin-top: var(--c-space-4); }
+
+.c-page > footer { padding-bottom: var(--c-space-6); }
+
+/* ---- Sections ---- */
+
+/* Sections part on hairlines instead of growing their padding. */
+main.c-section { padding-block: 0; }
+section.c-section { padding-block: var(--c-space-6); }
+section.c-section + section.c-section { border-top: 1px solid var(--c-line); }
+.c-section--flush-top { padding-top: var(--c-space-5); }
+
+/* Measure belongs to prose. Tables, diagrams, and bars may run wider. */
+.c-section > :where(p, ul, ol, dl) { max-width: var(--c-measure); }
+.c-section > .c-bars,
+.c-section > .c-callout,
+.c-section > .c-figure { max-width: calc(var(--c-measure) + 6rem); }
+.c-section > .c-dl--terms { max-width: calc(var(--c-measure) + 10rem); }
+
+/* Keep diagrams near their authored scale. */
+.c-figure { max-width: calc(var(--c-measure) + 6rem); }
+.c-shot-body svg { display: block; width: 100%; height: auto; }
+
+/* ---- Headings ---- */
+
+h2 {
+  font-size: clamp(1.3rem, 2.3vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+h3 { font-size: 1.02rem; font-weight: 650; margin-top: var(--c-space-6); }
+.c-lead { font-size: var(--c-text-md); color: var(--c-ink-mute); }
+
+/* ---- Contents as a flat index ---- */
+
+.c-toc {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: var(--c-space-2) 0 var(--c-space-4);
+}
+.c-toc-title { letter-spacing: 0.16em; margin-bottom: var(--c-space-3); }
+.c-toc ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.2rem var(--c-space-5);
+}
+.c-toc li + li { margin-top: 0; }
+.c-toc a { font-size: var(--c-text-sm); }
+
+/* ---- Side rail: same column, quieter type ---- */
+
+/* Line the rail up with the first section heading, not the section box. */
+@media (min-width: 92rem) {
+  .c-rail-side { padding-top: var(--c-space-6); }
+}
+
+.c-toc-rail { font-size: var(--c-text-xs); }
+.c-toc-rail .c-toc-title {
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+}
+.c-toc-rail ol { border-left-color: var(--c-line); }
+.c-toc-rail a { padding-block: 0.3em; }
+
+/* ---- Stats: dividers, no frame ---- */
+
+.c-stats { border: 0; border-radius: 0; background: transparent; }
+.c-stat { padding-block: var(--c-space-4); }
+.c-stat-value { font-size: var(--c-text-lg); font-weight: 650; }
+.c-stat-label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* ---- Callouts, verdicts, cards: rules instead of boxes ---- */
+
+.c-callout {
+  background: transparent;
+  border-left-width: 2px;
+  border-radius: 0;
+  padding: 0 0 0 var(--c-space-4);
+}
+.c-callout-title {
+  font-size: 0.6875rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--c-callout-color);
+}
+
+.c-quote {
+  background: transparent;
+  border-left-width: 2px;
+  border-radius: 0;
+  padding: var(--c-space-2) 0 var(--c-space-2) var(--c-space-4);
+}
+
+.c-verdict {
+  border: 0;
+  border-top: 2px solid var(--c-accent);
+  border-radius: 0;
+  background: transparent;
+  padding: var(--c-space-4) 0 0;
+}
+.c-verdict p { max-width: calc(var(--c-measure) + 2rem); }
+
+.c-card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--c-line);
+  border-radius: 0;
+  padding: var(--c-space-4) 0 0;
+}
+.c-card--accent { border-top-color: var(--c-accent); }
+
+.c-compare-pane {
+  border: 0;
+  border-top: 1px solid var(--c-line);
+  border-radius: 0;
+  background: transparent;
+  padding: var(--c-space-4) 0 0;
+}
+.c-compare-pane--before { border-top-color: var(--c-danger); }
+.c-compare-pane--after { border-top-color: var(--c-ok); }
+
+/* Interactive rows follow the same hairline language. */
+.c-acc {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--c-line);
+  border-radius: 0;
+}
+.c-acc + .c-acc { margin-top: 0; }
+
+.c-pager-link {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--c-line);
+  border-radius: 0;
+  padding: var(--c-space-4) 0 0;
+}
+.c-pager-link:hover { border-top-color: var(--c-accent); }
+
+/* ---- Evidence: quiet chrome, no window dots ---- */
+
+.c-shot,
+.c-codeblock,
+.c-diff,
+.c-term,
+.c-table-wrap { border-radius: var(--c-radius-lg); }
+
+.c-shot { box-shadow: none; }
+.c-shot-bar { background: transparent; padding-inline: var(--c-space-4); }
+.c-shot-dots { display: none; }
+
+/* Terminals use the same neutral scale in either theme. */
+.c-term { background: #0c0c0c; color: #d8d8d8; }
+.c-term-bar { background: #161616; border-bottom-color: #262626; color: #8c8c8c; }
+.c-term-dim { color: #8c8c8c; }
+
+/* ---- Tables: hairlines and micro caps ---- */
+
+.c-table thead th {
+  background: transparent;
+  border-bottom: 1px solid var(--c-line-strong);
+  font-size: 0.6875rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.c-table tbody tr:hover { background: transparent; }
+
+/* ---- Timeline and captions ---- */
+
+.c-timeline { border-left-color: var(--c-line); }
+.c-timeline-item::before { width: 7px; height: 7px; }
+.c-figure figcaption { font-size: var(--c-text-xs); color: var(--c-ink-mute); }

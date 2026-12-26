@@ -1,11 +1,11 @@
 ---
 name: html
-description: Generate self-contained single-file HTML documents and pages — reports, summaries, dashboards, style guides, slide decks, notes, explainers with diagrams, landing pages, resumes, printables, any single HTML file. Use when asked to create, write, summarize, explain, or present anything as an HTML file; when the user mentions @html, "html file", "single file page", "one file that opens anywhere", or "shareable document"; or when output must work offline with no build step and no external requests. Do not use for Markdown output, PDFs, or component frameworks like React or Vue.
+description: Create self-contained HTML for communication and knowledge sharing: explainers, tutorials, presentations, notes, dashboards, style guides, portfolios, and other shareable pages. Use when asked to create, write, summarize, explain, or present anything as an HTML file; when the user mentions @html, "html file", "single file page", "one file that opens anywhere", or "shareable document"; or when output must work offline with no build step and no external requests. Do not use for Markdown output, PDFs, or component frameworks like React or Vue.
 metadata:
   opencode/autoinvoke: "true"
 ---
 
-# HTML documents and pages
+# HTML for communication
 
 ## What you produce
 
@@ -17,19 +17,25 @@ Desktop, or temporary directories.
 The file opens from disk and works offline. Embed CSS, JavaScript, images, and
 diagrams. Use no external assets, network requests, build step, or package installs.
 
-This skill supplies a standard stylesheet and simple output rules. The component
-catalog is a starting point, not a limit on what the agent can represent.
+This skill supplies a standard stylesheet and simple output rules for clear
+communication. The component catalog is a starting point, not a limit on what
+the agent can represent.
 
 ## Fast path: write → show → iterate
 
 1. Read the source and `components/shell.html`.
-2. Read only the components needed for the content.
+2. Read `components/navigation.html` and the components needed for the content.
 3. Write the file with a stylesheet placeholder.
 4. Replace the placeholder with `styles/base.css` verbatim. Add a skin if useful.
 5. Show the file with `tools.browser.preview` through the `execute` tool.
 
-Write the useful document first. Do not turn a simple page into a validation project.
-Fix visible problems when they appear. Revise the same file unless a separate version is requested.
+Every page uses the rail in the shell. Keep it visible by default. Its Hide
+button must remain available after it collapses the links, so readers can
+restore them. Do not replace the rail with an inline contents list or omit it
+from short pages.
+
+Write the useful page first. Fix visible problems when they appear. Revise the
+same file unless a separate version is requested.
 
 ## Compose and extend
 
@@ -48,6 +54,7 @@ Do not edit the skill or add a shared component just to finish one document.
 | --- | --- |
 | `styles/base.css` | Complete default design language. Marker: `/* html-skill: standalone */`. |
 | `styles/editorial.css` | Skin: warm paper, serif reading. Marker: `/* html-skill: skin */`. |
+| `styles/minimal.css` | Skin: flat surfaces, hairline sections, tight measure. Marker: `/* html-skill: skin */`. |
 
 Rules:
 
@@ -71,8 +78,12 @@ Start from `components/shell.html`. Follow these output rules:
 - `<meta name="color-scheme" content="light dark">` and the pre-paint theme
   script in `<head>` — before first paint, or the page flickers;
 - skip link to `<main id="main">`;
+- one `.c-rail` containing `<main class="c-rail-main" id="main">` and an
+  `<aside class="c-rail-side">` with `.c-toc-rail`;
+- a Hide navigation button inside the rail, with a matching Show navigation
+  state and a working toggle;
 - sections are `<section class="c-section" id="…">`; ids are stable and human;
-- a TOC (`components/navigation.html`) when it helps navigation, with every link target present;
+- one rail link for each section, with every link target present;
 - theme toggle button and footer, unless the format is a print-only handout.
 
 ## Content rules
@@ -85,13 +96,14 @@ Start from `components/shell.html`. Follow these output rules:
 - Tables need `<thead>`, and numbers right-align with `.c-num`. Wrap every
   table in `.c-table-wrap`; add `.c-table--wide` when it has 3+ prose columns.
 - Every `<img>` has `alt`. Evidence images get a `.c-figure` caption.
-- Filename: short, descriptive, hyphenated — `production-finalization.html`,
+- Filename: short, descriptive, hyphenated — `system-architecture.html`,
   `commits-2026-09-22.html`, `api-settings-explainer.html`.
 
 ## JavaScript
 
-Reuse the component blocks for theme, print, copy, navigation, dialogs, filters,
-tabs, and motion. Include only the features the document uses.
+Reuse the shell's rail controls and scroll-spy on every page. Reuse other
+component blocks for theme, print, copy, dialogs, filters, tabs, and motion.
+Include only those additional features when the page uses them.
 
 Custom vanilla JavaScript is allowed. Keep it inline and offline. Do not add
 frameworks or fetch data. Essential content must remain readable without JavaScript.
@@ -116,15 +128,14 @@ Embed SVG inline in a `.c-shot` frame (`components/media.html`) or as a
 `data:image/svg+xml;base64,` URI. Use `data:image/png;base64,` for PNG images.
 Do not link separate image files.
 
-## Lightweight review
+## Review
 
-Show the file once. Correct obvious layout or content problems. Do not run a
-checker, screenshot matrix, or repeated audit by default. Use targeted checks
-when the user asks or a specific problem needs diagnosis.
+Run the checker on every page, then preview it once. Correct obvious layout or
+content problems. Do not run a screenshot matrix or repeated audit by default.
 
-`python3 <skill-dir>/scripts/check.py FILE.html` is an optional diagnostic for
-markup, classes, headings, anchors, code escaping, and some asset references.
-It is not a delivery gate or proof of offline behavior or accessibility.
+`python3 <skill-dir>/scripts/check.py FILE.html` checks markup, the required
+rail and toggle, classes, headings, anchors, code escaping, and some asset
+references. It does not prove offline behavior or accessibility.
 
 Keep secrets and private information out unless the user explicitly requests their inclusion.
 If the preview cannot open, provide the file path and state that rendering was not verified.
@@ -135,15 +146,16 @@ If the preview cannot open, provide the file path and state that rendering was n
 | --- | --- |
 | `styles/base.css` | Canonical stylesheet: tokens, theme, reset, all components. |
 | `styles/editorial.css` | Skin: serif, warm paper. |
-| `components/shell.html` | Skeleton, header, footer, theme, print. |
+| `styles/minimal.css` | Skin: flat surfaces, hairlines, tight measure. |
+| `components/shell.html` | Page shell, required rail, theme, print. |
 | `components/layout.html` | Containers, grids, regions, cards. |
 | `components/reading.html` | Headings, prose, quotes, callouts, verdicts, footnotes. |
 | `components/evidence.html` | Code blocks, diffs, terminals, chips, copy JS. |
 | `components/data.html` | Tables, stats, bars, meters, timelines, comparisons. |
-| `components/navigation.html` | TOC, rail, crumbs, pager, scroll-spy JS. |
+| `components/navigation.html` | Rail links, breadcrumbs, pager. |
 | `components/interaction.html` | Accordion, dialog, tooltip, dropdown, filter, tabs. |
 | `components/forms.html` | Fields, choices, buttons, validation states. |
 | `components/media.html` | Figures, screenshots, diagrams, embeds. |
 | `components/motion.html` | Reveals, counters, marquee, slide decks. |
 | `specimen.html` | Every component rendered — the visual reference. |
-| `scripts/check.py` | Optional markup diagnostic. |
+| `scripts/check.py` | Markup and required-navigation check. |

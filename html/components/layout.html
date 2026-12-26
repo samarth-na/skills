@@ -54,15 +54,25 @@
   <aside class="c-split-side">…</aside>
 </div>
 
-<!-- Rail: centered content column + TOC/aside parked in the right margin.
-     The content column centers at --c-rail-main (56rem) and never loses width
-     to the rail. At >= 92rem the rail sits out of flow in the right margin.
-     Below that it collapses to a fixed tick strip on the right edge that opens
-     the full TOC on hover or keyboard focus. -->
+<!-- Required page shell: keep the rail on every page.
+     The main column stays centered. Wide screens show the section links in the
+     right margin. Narrow screens keep a compact rail on the right edge.
+     The button hides and restores the links. Keep its list in sync with ids. -->
 <div class="c-rail">
-  <div class="c-rail-main">…</div>
+  <main class="c-rail-main c-section--flush-top" id="main">
+    <!-- Page sections go here. Give each one a stable id. -->
+  </main>
   <aside class="c-rail-side">
-    <div class="c-rail-sticky">…</div>
+    <nav class="c-toc-rail c-rail-sticky" aria-label="Section navigation">
+      <button class="c-rail-toggle" type="button" aria-controls="page-sections" aria-expanded="true" aria-label="Hide navigation" title="Hide navigation">
+        <span class="c-rail-toggle-icon" aria-hidden="true">−</span>
+        <span class="c-rail-toggle-label">Hide</span>
+      </button>
+      <span class="c-toc-title">On this page</span>
+      <ol id="page-sections">
+        <li><a href="#overview">Overview</a></li>
+      </ol>
+    </nav>
   </aside>
 </div>
 
