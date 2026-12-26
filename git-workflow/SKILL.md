@@ -5,6 +5,17 @@ description: Inspect, stage, review, commit, and report repository changes. Use 
 
 # Git Workflow
 
+## Default policy
+
+- Committing is on by default. Commit without being asked, unless the user explicitly says to hold commits (for a turn, a path, or the session).
+- Main objective: keep all work in source control. Do not wait for the end of the turn to commit.
+- Commit as soon as any trigger is crossed:
+  - a new checkpoint or milestone is reached
+  - a new feature works end to end
+  - a big file edit is complete and verified
+  - a single task is finished
+- Keep the working tree clean after every turn. At end of turn, the only uncommitted paths may be user work you must not touch or work the user told you to hold; report those and why.
+
 ## Before work
 
 - Run `git status` and inspect relevant diffs. Record staged, unstaged, and untracked paths.
@@ -15,7 +26,7 @@ description: Inspect, stage, review, commit, and report repository changes. Use 
 
 - Commit one verified, understandable outcome with its tests and docs.
 - Batch related tiny edits. Keep unrelated fixes, refactors, and formatting out.
-- Commit verified milestones during large tasks.
+- Commit verified milestones during large tasks. Never hold finished work until the end of the turn.
 
 ## Staging
 
@@ -43,4 +54,4 @@ description: Inspect, stage, review, commit, and report repository changes. Use 
 ## Report
 
 - Report commit IDs, outcomes, checks, limits, deferred work, and untouched paths.
-- Explain uncommitted work and its next checkpoint.
+- Normally there is no uncommitted work to explain. If there is, say why it was held and its next checkpoint.
