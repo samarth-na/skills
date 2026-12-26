@@ -26,7 +26,7 @@ the agent can represent.
 1. Read the source and `components/shell.html`.
 2. Read `components/navigation.html` and the components needed for the content.
 3. Write the file with a stylesheet placeholder.
-4. Replace the placeholder with `styles/base.css` verbatim. Add a skin if useful.
+4. Replace the placeholder with `styles/base.css` verbatim (the default Tahoe Liquid Glass design). Add another skin only if requested.
 5. Show the file with `tools.browser.preview` through the `execute` tool.
 
 Every page uses the rail in the shell. Keep it visible by default. Its Hide
@@ -52,7 +52,7 @@ Do not edit the skill or add a shared component just to finish one document.
 
 | File | Role |
 | --- | --- |
-| `styles/base.css` | Complete default design language. Marker: `/* html-skill: standalone */`. |
+| `styles/base.css` | Complete default design language: macOS Tahoe / Liquid Glass, Apple palette, flat colors, glass surfaces, spring motion, light and dark. Marker: `/* html-skill: standalone */`. |
 | `styles/editorial.css` | Skin: warm paper, serif reading. Marker: `/* html-skill: skin */`. |
 | `styles/minimal.css` | Skin: flat surfaces, hairline sections, tight measure. Marker: `/* html-skill: skin */`. |
 
@@ -62,7 +62,8 @@ Rules:
   Put document-specific overrides after it instead of editing the pasted copy.
 - A **standalone** stylesheet is used alone. A **skin** is pasted after
   `base.css` — skins override tokens and selective rules only; markup stays
-  identical.
+  identical. `base.css` is the default Tahoe design; use it alone unless the
+  user asks for another skin.
 - Switching a skin should not require markup changes. Extensions can add their own markup and classes.
 - To add a design language: copy `styles/editorial.css`, override tokens first
   (`--c-bg`, `--c-ink`, `--c-accent`, `--c-font-*`, `--c-radius-*`, `--c-measure`),
@@ -144,7 +145,7 @@ If the preview cannot open, provide the file path and state that rendering was n
 
 | Path | Contents |
 | --- | --- |
-| `styles/base.css` | Canonical stylesheet: tokens, theme, reset, all components. |
+| `styles/base.css` | Default stylesheet: Tahoe tokens, theme, reset, all components. |
 | `styles/editorial.css` | Skin: serif, warm paper. |
 | `styles/minimal.css` | Skin: flat surfaces, hairlines, tight measure. |
 | `components/shell.html` | Page shell, required rail, theme, print. |

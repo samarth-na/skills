@@ -21,8 +21,10 @@
       /* base.css is pasted verbatim so this file previews from anywhere.
          After a stylesheet change, re-paste it here. */
       /* html-skill: standalone
-         base.css — canonical stylesheet for @html documents.
+         base.css — default stylesheet for @html documents: macOS Tahoe Liquid Glass.
          Paste this file verbatim inside <style> in <head>. Never edit it.
+         Tahoe palette, glass materials, spring motion, flat colors, and light/dark
+         themes. Tune the material with --tahoe-glass-level (0 = Clear, 1 = Tinted).
          Per-instance tweaks use custom properties only, e.g. style="--v: 62%". */
 
       /* ============================================================
@@ -31,54 +33,128 @@
       :root {
         color-scheme: light;
 
-        /* surfaces */
-        --c-bg: #fbfbf9;
-        --c-bg-elev: #ffffff;
-        --c-bg-sunken: #f2f2ee;
-        --c-bg-inset: #e9e9e3;
+        /* Material level: 0 Clear ↔ 1 Tinted */
+        --tahoe-glass-level: 0.5;
+        --tahoe-glass-blur: calc(4px + 14px * var(--tahoe-glass-level));
+        --tahoe-menu-blur: calc(14px + 24px * var(--tahoe-glass-level));
+        --tahoe-sheet-blur: calc(28px + 24px * var(--tahoe-glass-level));
+        --tahoe-saturate: 1.9;
 
-        /* ink */
-        --c-ink: #17191e;
-        --c-ink-soft: #474c55;
-        --c-ink-mute: #757c87;
+        /* Motion */
+        --tahoe-ease: cubic-bezier(0.32, 0.72, 0, 1);
+        --tahoe-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 
-        /* lines */
-        --c-line: #e3e3dd;
-        --c-line-strong: #c7c7bf;
+        /* Light appearance */
+        --tahoe-bg: #ffffff;
+        --tahoe-bg-alt: #f5f5f7;
+        --tahoe-panel: #ececee;
+        --tahoe-sheet: #f6f6f8;
+        --tahoe-card: #ffffff;
 
-        /* accent */
-        --c-accent: #3556c9;
+        --tahoe-label: #1d1d1f;
+        --tahoe-label-2: #6e6e73;
+        --tahoe-label-3: #a1a1a6;
+        --tahoe-label-4: #c7c7cc;
+
+        --tahoe-fill-1: rgb(120 120 128 / 0.2);
+        --tahoe-fill-2: rgb(120 120 128 / 0.16);
+        --tahoe-fill-3: rgb(120 120 128 / 0.12);
+        --tahoe-fill-4: rgb(120 120 128 / 0.08);
+        --tahoe-separator: rgb(0 0 0 / 0.09);
+        --tahoe-separator-strong: rgb(0 0 0 / 0.16);
+
+        --tahoe-glass: rgb(255 255 255 / calc(0.24 + 0.6 * var(--tahoe-glass-level)));
+        --tahoe-glass-hover: rgb(255 255 255 / calc(0.42 + 0.52 * var(--tahoe-glass-level)));
+        --tahoe-glass-thick: rgb(250 250 252 / calc(0.55 + 0.4 * var(--tahoe-glass-level)));
+        --tahoe-glass-sheet: rgb(248 248 250 / calc(0.8 + 0.18 * var(--tahoe-glass-level)));
+        --tahoe-glass-selected: rgb(255 255 255 / 0.96);
+        --tahoe-form-field: rgb(255 255 255 / 0.78);
+        --tahoe-edge: rgb(0 0 0 / 0.17);
+        --tahoe-mark: rgb(255 204 0 / 0.38);
+
+        --tahoe-glass-shadow:
+          inset 0 1px 0 0 rgb(255 255 255 / 0.95),
+          inset 0 -0.5px 0 0 rgb(255 255 255 / 0.5),
+          inset 0 0 0 0.5px rgb(0 0 0 / 0.05),
+          0 0 0 0.5px var(--tahoe-edge),
+          0 2px 6px -1px rgb(0 0 0 / 0.1),
+          0 8px 20px -6px rgb(0 0 0 / 0.1);
+        --tahoe-glass-shadow-raised:
+          inset 0 0.5px 0 0 rgb(255 255 255 / 1),
+          0 0 0 0.5px rgb(0 0 0 / 0.08),
+          0 1px 2px rgb(0 0 0 / 0.08),
+          0 2px 8px -2px rgb(0 0 0 / 0.1);
+        --tahoe-float-shadow:
+          inset 0 1px 0 0 rgb(255 255 255 / 0.8),
+          0 0 0 0.5px rgb(0 0 0 / 0.16),
+          0 10px 28px -6px rgb(0 0 0 / 0.2),
+          0 22px 60px -10px rgb(0 0 0 / 0.16);
+
+        /* Apple system colors */
+        --tahoe-red: #ff3b30;
+        --tahoe-orange: #ff9500;
+        --tahoe-yellow: #ffcc00;
+        --tahoe-green: #34c759;
+        --tahoe-cyan: #32ade6;
+        --tahoe-blue: #007aff;
+        --tahoe-purple: #af52de;
+        --tahoe-pink: #ff2d55;
+
+        /* Map onto the base stylesheet's tokens */
+        --c-bg: var(--tahoe-bg);
+        --c-bg-elev: var(--tahoe-card);
+        --c-bg-sunken: var(--tahoe-bg-alt);
+        --c-bg-inset: var(--tahoe-fill-2);
+
+        --c-ink: var(--tahoe-label);
+        --c-ink-soft: var(--tahoe-label-2);
+        --c-ink-mute: #86868b;
+
+        --c-line: var(--tahoe-separator);
+        --c-line-strong: var(--tahoe-separator-strong);
+
+        --c-accent: var(--tahoe-blue);
+        --c-accent-hover: #0066d6;
         --c-accent-fg: #ffffff;
-        --c-accent-soft: #e9edfb;
+        --c-accent-soft: rgb(0 122 255 / 0.12);
 
-        /* semantic */
-        --c-ok: #1a7f4b;
-        --c-ok-soft: #e3f3ea;
-        --c-warn: #9a6700;
-        --c-warn-soft: #faf0d7;
-        --c-danger: #c0362c;
-        --c-danger-soft: #fbe9e7;
-        --c-info: #0f6f8c;
-        --c-info-soft: #e0f0f5;
+        --c-ok: var(--tahoe-green);
+        --c-ok-soft: rgb(52 199 89 / 0.15);
+        --c-warn: var(--tahoe-orange);
+        --c-warn-soft: rgb(255 149 0 / 0.15);
+        --c-danger: var(--tahoe-red);
+        --c-danger-soft: rgb(255 59 48 / 0.13);
+        --c-info: var(--tahoe-cyan);
+        --c-info-soft: rgb(50 173 230 / 0.14);
 
-        /* code */
-        --c-code-bg: #f2f2ee;
-        --c-code-ink: #24272e;
+        --c-code-bg: #f5f5f7;
+        --c-code-ink: #1d1d1f;
 
-        /* type */
-        --c-font-sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        --c-font-serif: "Iowan Old Style", Georgia, "Times New Roman", serif;
-        --c-font-mono: "SF Mono", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+        --c-font-sans: "SF Pro";
+        --c-font-serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+        --c-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Mono", Consolas, monospace;
 
         --c-text-xs: 0.75rem;
-        --c-text-sm: 0.875rem;
+        --c-text-sm: 0.8125rem;
         --c-text-md: 1.0625rem;
         --c-text-lg: 1.25rem;
-        --c-text-xl: 1.625rem;
+        --c-text-xl: 1.5rem;
         --c-text-2xl: 2.125rem;
         --c-text-3xl: 2.75rem;
 
-        /* space */
+        --c-radius-sm: 8px;
+        --c-radius-md: 12px;
+        --c-radius-lg: 16px;
+        --c-radius-full: 999px;
+
+        --c-shadow-sm: var(--tahoe-glass-shadow-raised);
+        --c-shadow-md: var(--tahoe-glass-shadow);
+        --c-shadow-lg: var(--tahoe-float-shadow);
+
+        --c-dur: 0.18s;
+        --c-dur-slow: 0.5s;
+        --c-ease: var(--tahoe-ease);
+
         --c-space-1: 0.25rem;
         --c-space-2: 0.5rem;
         --c-space-3: 0.75rem;
@@ -88,85 +164,201 @@
         --c-space-7: 3rem;
         --c-space-8: 4.5rem;
 
-        /* shape */
-        --c-radius-sm: 4px;
-        --c-radius-md: 8px;
-        --c-radius-lg: 14px;
-        --c-radius-full: 999px;
-        --c-shadow-sm: 0 1px 2px rgba(16, 18, 22, 0.06);
-        --c-shadow-md: 0 6px 20px rgba(16, 18, 22, 0.10);
-        --c-shadow-lg: 0 18px 48px rgba(16, 18, 22, 0.18);
-
-        /* layout */
         --c-wrap: 72rem;
-        --c-measure: 44rem;
-        --c-gutter: 1.25rem;    /* horizontal page margin, applied to body */
-        --c-rail-main: 56rem;   /* centered content column inside the required .c-rail */
-        --c-rail-w: 15rem;      /* rail width parked in the right margin */
-
-        /* motion */
-        --c-dur: 0.18s;
-        --c-dur-slow: 0.5s;
-        --c-ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+        --c-measure: 43rem;
+        --c-gutter: clamp(1.25rem, 4vw, 2rem);
+        --c-rail-main: 56rem;
+        --c-rail-w: 15rem;
       }
 
+      @supports (animation-timing-function: linear(0, 1)) {
+        :root {
+          --tahoe-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.103 28.2%, 1.072 32.2%, 1.006 41.2%, 0.98 47.2%, 0.979 52.2%, 0.999 72.5%, 1);
+        }
+      }
+
+      /* -------------------------------------------------------------------------
+         Dark appearance
+         ------------------------------------------------------------------------- */
       [data-theme="dark"] {
         color-scheme: dark;
-        --c-bg: #171717;
-        --c-bg-elev: #202020;
-        --c-bg-sunken: #121212;
-        --c-bg-inset: #292929;
-        --c-ink: #ededed;
-        --c-ink-soft: #bcbcbc;
-        --c-ink-mute: #909090;
-        --c-line: #333333;
-        --c-line-strong: #4b4b4b;
-        --c-accent: #d3d3d3;
-        --c-accent-fg: #171717;
-        --c-accent-soft: #2a2a2a;
-        --c-ok: #57cc8d;
-        --c-ok-soft: #12281c;
-        --c-warn: #e3b643;
-        --c-warn-soft: #2b2313;
-        --c-danger: #f2837a;
-        --c-danger-soft: #2c1715;
-        --c-info: #c2c2c2;
-        --c-info-soft: #242424;
-        --c-code-bg: #1e1e1e;
-        --c-code-ink: #dedede;
-        --c-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-        --c-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
-        --c-shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+
+        --tahoe-bg: #1e1e1f;
+        --tahoe-bg-alt: #262628;
+        --tahoe-panel: #29292b;
+        --tahoe-sheet: #232325;
+        --tahoe-card: #29292b;
+
+        --tahoe-label: #f5f5f7;
+        --tahoe-label-2: #a1a1a6;
+        --tahoe-label-3: #6e6e73;
+        --tahoe-label-4: #48484a;
+
+        --tahoe-fill-1: rgb(120 120 128 / 0.36);
+        --tahoe-fill-2: rgb(120 120 128 / 0.32);
+        --tahoe-fill-3: rgb(118 118 128 / 0.24);
+        --tahoe-fill-4: rgb(255 255 255 / 0.07);
+        --tahoe-separator: rgb(255 255 255 / 0.09);
+        --tahoe-separator-strong: rgb(255 255 255 / 0.16);
+
+        --tahoe-glass: rgb(58 58 62 / calc(0.22 + 0.56 * var(--tahoe-glass-level)));
+        --tahoe-glass-hover: rgb(72 72 78 / calc(0.36 + 0.5 * var(--tahoe-glass-level)));
+        --tahoe-glass-thick: rgb(40 40 44 / calc(0.55 + 0.4 * var(--tahoe-glass-level)));
+        --tahoe-glass-sheet: rgb(34 34 37 / calc(0.8 + 0.18 * var(--tahoe-glass-level)));
+        --tahoe-glass-selected: rgb(255 255 255 / 0.16);
+        --tahoe-form-field: rgb(255 255 255 / 0.06);
+        --tahoe-edge: rgb(0 0 0 / 0.72);
+        --tahoe-mark: rgb(255 214 10 / 0.3);
+
+        --tahoe-glass-shadow:
+          inset 0 1px 0 0 rgb(255 255 255 / 0.3),
+          inset 0 -0.5px 0 0 rgb(255 255 255 / 0.08),
+          inset 0 0 0 0.5px rgb(255 255 255 / 0.08),
+          0 0 0 0.5px var(--tahoe-edge),
+          0 4px 14px -2px rgb(0 0 0 / 0.45);
+        --tahoe-glass-shadow-raised:
+          inset 0 0.5px 0 0 rgb(255 255 255 / 0.22),
+          0 0 0 0.5px rgb(0 0 0 / 0.4),
+          0 2px 6px rgb(0 0 0 / 0.3);
+        --tahoe-float-shadow:
+          inset 0 1px 0 0 rgb(255 255 255 / 0.14),
+          inset 0 0 0 0.5px rgb(255 255 255 / 0.1),
+          0 0 0 0.5px rgb(0 0 0 / 0.72),
+          0 12px 32px -6px rgb(0 0 0 / 0.5),
+          0 24px 64px -12px rgb(0 0 0 / 0.5);
+
+        --tahoe-red: #ff453a;
+        --tahoe-orange: #ff9f0a;
+        --tahoe-yellow: #ffd60a;
+        --tahoe-green: #30d158;
+        --tahoe-cyan: #64d2ff;
+        --tahoe-blue: #0a84ff;
+        --tahoe-purple: #bf5af2;
+        --tahoe-pink: #ff375f;
+
+        --c-bg: var(--tahoe-bg);
+        --c-bg-elev: var(--tahoe-card);
+        --c-bg-sunken: var(--tahoe-bg-alt);
+        --c-bg-inset: var(--tahoe-fill-2);
+
+        --c-ink: var(--tahoe-label);
+        --c-ink-soft: var(--tahoe-label-2);
+        --c-ink-mute: #8e8e93;
+
+        --c-line: var(--tahoe-separator);
+        --c-line-strong: var(--tahoe-separator-strong);
+
+        --c-accent: var(--tahoe-blue);
+        --c-accent-hover: #3d9bff;
+        --c-accent-fg: #ffffff;
+        --c-accent-soft: rgb(10 132 255 / 0.2);
+
+        --c-ok: var(--tahoe-green);
+        --c-ok-soft: rgb(48 209 88 / 0.18);
+        --c-warn: var(--tahoe-orange);
+        --c-warn-soft: rgb(255 159 10 / 0.18);
+        --c-danger: var(--tahoe-red);
+        --c-danger-soft: rgb(255 69 58 / 0.18);
+        --c-info: var(--tahoe-cyan);
+        --c-info-soft: rgb(100 210 255 / 0.16);
+
+        --c-code-bg: #262628;
+        --c-code-ink: #e4e4e6;
+
+        --c-shadow-sm: var(--tahoe-glass-shadow-raised);
+        --c-shadow-md: var(--tahoe-glass-shadow);
+        --c-shadow-lg: var(--tahoe-float-shadow);
       }
 
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme]) {
           color-scheme: dark;
-          --c-bg: #171717;
-          --c-bg-elev: #202020;
-          --c-bg-sunken: #121212;
-          --c-bg-inset: #292929;
-          --c-ink: #ededed;
-          --c-ink-soft: #bcbcbc;
-          --c-ink-mute: #909090;
-          --c-line: #333333;
-          --c-line-strong: #4b4b4b;
-          --c-accent: #d3d3d3;
-          --c-accent-fg: #171717;
-          --c-accent-soft: #2a2a2a;
-          --c-ok: #57cc8d;
-          --c-ok-soft: #12281c;
-          --c-warn: #e3b643;
-          --c-warn-soft: #2b2313;
-          --c-danger: #f2837a;
-          --c-danger-soft: #2c1715;
-          --c-info: #c2c2c2;
-          --c-info-soft: #242424;
-          --c-code-bg: #1e1e1e;
-          --c-code-ink: #dedede;
-          --c-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-          --c-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
-          --c-shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+
+          --tahoe-bg: #1e1e1f;
+          --tahoe-bg-alt: #262628;
+          --tahoe-panel: #29292b;
+          --tahoe-sheet: #232325;
+          --tahoe-card: #29292b;
+
+          --tahoe-label: #f5f5f7;
+          --tahoe-label-2: #a1a1a6;
+          --tahoe-label-3: #6e6e73;
+          --tahoe-label-4: #48484a;
+
+          --tahoe-fill-1: rgb(120 120 128 / 0.36);
+          --tahoe-fill-2: rgb(120 120 128 / 0.32);
+          --tahoe-fill-3: rgb(118 118 128 / 0.24);
+          --tahoe-fill-4: rgb(255 255 255 / 0.07);
+          --tahoe-separator: rgb(255 255 255 / 0.09);
+          --tahoe-separator-strong: rgb(255 255 255 / 0.16);
+
+          --tahoe-glass: rgb(58 58 62 / calc(0.22 + 0.56 * var(--tahoe-glass-level)));
+          --tahoe-glass-hover: rgb(72 72 78 / calc(0.36 + 0.5 * var(--tahoe-glass-level)));
+          --tahoe-glass-thick: rgb(40 40 44 / calc(0.55 + 0.4 * var(--tahoe-glass-level)));
+          --tahoe-glass-sheet: rgb(34 34 37 / calc(0.8 + 0.18 * var(--tahoe-glass-level)));
+          --tahoe-glass-selected: rgb(255 255 255 / 0.16);
+          --tahoe-form-field: rgb(255 255 255 / 0.06);
+          --tahoe-edge: rgb(0 0 0 / 0.72);
+          --tahoe-mark: rgb(255 214 10 / 0.3);
+
+          --tahoe-glass-shadow:
+            inset 0 1px 0 0 rgb(255 255 255 / 0.3),
+            inset 0 -0.5px 0 0 rgb(255 255 255 / 0.08),
+            inset 0 0 0 0.5px rgb(255 255 255 / 0.08),
+            0 0 0 0.5px var(--tahoe-edge),
+            0 4px 14px -2px rgb(0 0 0 / 0.45);
+          --tahoe-glass-shadow-raised:
+            inset 0 0.5px 0 0 rgb(255 255 255 / 0.22),
+            0 0 0 0.5px rgb(0 0 0 / 0.4),
+            0 2px 6px rgb(0 0 0 / 0.3);
+          --tahoe-float-shadow:
+            inset 0 1px 0 0 rgb(255 255 255 / 0.14),
+            inset 0 0 0 0.5px rgb(255 255 255 / 0.1),
+            0 0 0 0.5px rgb(0 0 0 / 0.72),
+            0 12px 32px -6px rgb(0 0 0 / 0.5),
+            0 24px 64px -12px rgb(0 0 0 / 0.5);
+
+          --tahoe-red: #ff453a;
+          --tahoe-orange: #ff9f0a;
+          --tahoe-yellow: #ffd60a;
+          --tahoe-green: #30d158;
+          --tahoe-cyan: #64d2ff;
+          --tahoe-blue: #0a84ff;
+          --tahoe-purple: #bf5af2;
+          --tahoe-pink: #ff375f;
+
+          --c-bg: var(--tahoe-bg);
+          --c-bg-elev: var(--tahoe-card);
+          --c-bg-sunken: var(--tahoe-bg-alt);
+          --c-bg-inset: var(--tahoe-fill-2);
+
+          --c-ink: var(--tahoe-label);
+          --c-ink-soft: var(--tahoe-label-2);
+          --c-ink-mute: #8e8e93;
+
+          --c-line: var(--tahoe-separator);
+          --c-line-strong: var(--tahoe-separator-strong);
+
+          --c-accent: var(--tahoe-blue);
+          --c-accent-hover: #3d9bff;
+          --c-accent-fg: #ffffff;
+          --c-accent-soft: rgb(10 132 255 / 0.2);
+
+          --c-ok: var(--tahoe-green);
+          --c-ok-soft: rgb(48 209 88 / 0.18);
+          --c-warn: var(--tahoe-orange);
+          --c-warn-soft: rgb(255 159 10 / 0.18);
+          --c-danger: var(--tahoe-red);
+          --c-danger-soft: rgb(255 69 58 / 0.18);
+          --c-info: var(--tahoe-cyan);
+          --c-info-soft: rgb(100 210 255 / 0.16);
+
+          --c-code-bg: #262628;
+          --c-code-ink: #e4e4e6;
+
+          --c-shadow-sm: var(--tahoe-glass-shadow-raised);
+          --c-shadow-md: var(--tahoe-glass-shadow);
+          --c-shadow-lg: var(--tahoe-float-shadow);
         }
       }
 
@@ -1828,7 +2020,1235 @@
       .c-break { break-after: page; }
 
       /* ============================================================
-         15. Print
+         15. Tahoe base and typography
+         ============================================================ */
+      html { background: var(--c-bg); }
+
+      body {
+        background-color: var(--c-bg);
+        color: var(--c-ink);
+        font-family: var(--c-font-sans);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      ::selection {
+        background: color-mix(in srgb, var(--c-accent) 24%, transparent);
+        color: var(--c-ink);
+      }
+
+      :focus-visible {
+        outline: 2px solid color-mix(in srgb, var(--c-accent) 58%, transparent);
+        outline-offset: 2px;
+        border-radius: 8px;
+      }
+
+      a {
+        color: var(--c-accent);
+        text-decoration: none;
+        text-underline-offset: 0.18em;
+        transition: color var(--c-dur) var(--c-ease);
+      }
+
+      .c-section p a:not([class]):hover,
+      .c-lead a:not([class]):hover,
+      .c-callout p a:not([class]):hover,
+      .c-dialog-body a:not([class]):hover,
+      .c-footnotes a:not([class]):hover,
+      .c-dl dd a:not([class]):hover {
+        color: var(--c-accent-hover);
+        text-decoration: underline;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: var(--c-ink);
+        font-weight: 650;
+        letter-spacing: -0.014em;
+      }
+
+      h1 {
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.024em;
+      }
+
+      h2 {
+        font-size: clamp(1.375rem, 2.4vw, 1.5rem);
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+
+      h3 {
+        font-size: 1.2rem;
+        font-weight: 650;
+        line-height: 1.3;
+        letter-spacing: -0.012em;
+      }
+
+      h4 { font-weight: 650; }
+
+      hr {
+        border-top: 1px solid var(--tahoe-separator);
+        margin-block: var(--c-space-6);
+      }
+
+      :not(pre) > code {
+        background: var(--c-code-bg);
+        color: var(--c-code-ink);
+        border-radius: 5px;
+        padding: 0.12em 0.36em;
+        font-size: 0.875em;
+        box-shadow: inset 0 0 0 0.5px var(--tahoe-separator);
+      }
+
+      kbd {
+        font-family: var(--c-font-sans);
+        font-size: 0.78em;
+        font-weight: 500;
+        background: var(--tahoe-fill-4);
+        border: 0;
+        border-radius: 5px;
+        padding: 0.1em 0.45em;
+        box-shadow:
+          inset 0 0 0 0.5px var(--tahoe-separator-strong),
+          0 0.5px 1px rgb(0 0 0 / 0.08);
+      }
+
+      mark {
+        background: var(--tahoe-mark);
+        color: inherit;
+        border-radius: 3px;
+        padding: 0 0.1em;
+      }
+
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--tahoe-fill-1) transparent;
+      }
+
+      ::-webkit-scrollbar { width: 11px; height: 11px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+
+      ::-webkit-scrollbar-thumb {
+        background-color: var(--tahoe-fill-1);
+        border: 3px solid transparent;
+        border-radius: var(--c-radius-full);
+        background-clip: padding-box;
+      }
+
+      ::-webkit-scrollbar-thumb:hover { background-color: var(--tahoe-fill-2); }
+
+      /* ============================================================
+         16. Tahoe shell, layout, and cards
+         ============================================================ */
+      .c-header {
+        border-bottom: 1px solid var(--tahoe-separator);
+        padding-block: var(--c-space-7) var(--c-space-6);
+      }
+
+      .c-eyebrow {
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.09em;
+        color: var(--c-accent);
+      }
+
+      .c-title {
+        margin-top: var(--c-space-2);
+        font-size: clamp(2rem, 4.6vw, 2.75rem);
+        font-weight: 750;
+        line-height: 1.12;
+        letter-spacing: -0.028em;
+      }
+
+      .c-subtitle {
+        max-width: 36rem;
+        margin-top: var(--c-space-3);
+        font-size: 1.1875rem;
+        line-height: 1.5;
+        color: var(--c-ink-soft);
+      }
+
+      .c-meta {
+        gap: 0.4rem 1rem;
+        margin-top: var(--c-space-4);
+        font-size: 0.78125rem;
+        font-weight: 500;
+        color: var(--c-ink-mute);
+      }
+
+      .c-skip {
+        border: 0;
+        border-radius: var(--c-radius-full);
+        padding: 0.45rem 0.9rem;
+        background: var(--tahoe-glass-thick);
+        color: var(--c-accent);
+        font-size: var(--c-text-sm);
+        font-weight: 600;
+        box-shadow: var(--tahoe-float-shadow);
+        -webkit-backdrop-filter: blur(var(--tahoe-menu-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-menu-blur)) saturate(var(--tahoe-saturate));
+      }
+
+      .c-card {
+        padding: var(--c-space-5);
+        border: 0;
+        border-radius: 16px;
+        background: var(--tahoe-glass);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        box-shadow: var(--tahoe-glass-shadow);
+        transition:
+          background-color var(--c-dur) var(--c-ease),
+          box-shadow var(--c-dur) var(--c-ease),
+          transform var(--c-dur) var(--tahoe-spring);
+      }
+
+      .c-card--flat {
+        background: var(--tahoe-fill-4);
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+
+      .c-card--accent {
+        background: color-mix(in srgb, var(--c-accent) 9%, var(--tahoe-glass));
+        box-shadow:
+          inset 0 0 0 0.5px color-mix(in srgb, var(--c-accent) 38%, transparent),
+          var(--tahoe-glass-shadow);
+      }
+
+      .c-card--link:hover {
+        color: inherit;
+        transform: translateY(-2px);
+        border-color: transparent;
+        background: var(--tahoe-glass-hover);
+        box-shadow: var(--tahoe-float-shadow);
+      }
+
+      /* ============================================================
+         17. Tahoe reading
+         ============================================================ */
+      .c-lead {
+        font-size: 1.1875rem;
+        line-height: 1.55;
+        color: var(--c-ink-soft);
+      }
+
+      .c-hlink {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      h2:hover .c-hlink,
+      h3:hover .c-hlink { color: var(--c-accent); }
+
+      .c-quote {
+        position: relative;
+        border-left: 0;
+        border-radius: 12px;
+        padding: 1rem 1.25rem 1rem 1.85rem;
+        background: var(--tahoe-glass);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        box-shadow: var(--tahoe-glass-shadow);
+        font-family: var(--c-font-sans);
+        font-size: var(--c-text-md);
+        color: var(--c-ink-soft);
+      }
+
+      .c-quote::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0.7rem;
+        top: 0.95rem;
+        bottom: 0.95rem;
+        width: 3px;
+        border-radius: var(--c-radius-full);
+        background: var(--c-accent);
+      }
+
+      .c-quote-source {
+        margin-top: 0.65rem;
+        font-size: var(--c-text-sm);
+        color: var(--c-ink-mute);
+      }
+
+      .c-dl dt { font-weight: 600; }
+      .c-dl dd { color: var(--c-ink-soft); }
+
+      .c-callout {
+        border-left: 0;
+        border-radius: 10px;
+        padding: 12px 16px;
+        background: color-mix(in srgb, var(--c-callout-color) 10%, var(--tahoe-glass-thick));
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        box-shadow:
+          inset 0 0 0 0.5px color-mix(in srgb, var(--c-callout-color) 24%, transparent),
+          var(--tahoe-glass-shadow);
+      }
+
+      .c-callout-title {
+        margin-bottom: 0.35em;
+        font-weight: 650;
+        color: color-mix(in srgb, var(--c-callout-color) 62%, var(--c-ink));
+      }
+
+      .c-verdict {
+        border: 0;
+        border-radius: 16px;
+        padding: var(--c-space-5) var(--c-space-6);
+        background: var(--tahoe-glass-thick);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        box-shadow: var(--tahoe-float-shadow);
+      }
+
+      .c-verdict-label {
+        display: inline-block;
+        margin-bottom: var(--c-space-3);
+        padding: 2px 9px;
+        border-radius: var(--c-radius-full);
+        background: var(--c-accent-soft);
+        color: var(--c-accent);
+        font-size: 0.6875rem;
+        font-weight: 650;
+        letter-spacing: 0.06em;
+      }
+
+      .c-footnotes { border-top-color: var(--tahoe-separator); }
+
+      /* ============================================================
+         18. Tahoe evidence: code, diffs, terminals, chips
+         ============================================================ */
+      .c-codeblock,
+      .c-diff {
+        border: 0;
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--c-bg-elev) 94%, transparent);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(1.6);
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(1.6);
+        box-shadow:
+          0 0 0 0.5px var(--tahoe-separator-strong),
+          var(--tahoe-glass-shadow);
+      }
+
+      .c-codeblock-head,
+      .c-diff-meta {
+        padding: var(--c-space-2) var(--c-space-3) var(--c-space-2) var(--c-space-4);
+        background: var(--tahoe-fill-4);
+        border-bottom: 1px solid var(--tahoe-separator);
+        color: var(--c-ink-mute);
+      }
+
+      .c-diff-meta { padding-inline: var(--c-space-4); }
+
+      .c-codeblock pre {
+        background: transparent;
+        color: var(--c-code-ink);
+        line-height: 1.55;
+      }
+
+      .c-copy {
+        border: 0;
+        border-radius: var(--c-radius-full);
+        padding: 3px 9px;
+        background: var(--tahoe-glass);
+        color: var(--c-ink-soft);
+        font-size: 11px;
+        font-weight: 500;
+        box-shadow: var(--tahoe-glass-shadow-raised);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(1.6);
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(1.6);
+        transition:
+          background-color var(--c-dur) var(--c-ease),
+          color var(--c-dur) var(--c-ease),
+          transform var(--c-dur) var(--tahoe-spring);
+      }
+
+      .c-copy:hover {
+        border-color: transparent;
+        background: var(--tahoe-glass-hover);
+        color: var(--c-ink);
+      }
+
+      .c-copy:active { transform: scale(0.96); }
+
+      .c-term {
+        border: 0;
+        border-radius: 12px;
+        background: #1c1c1e;
+        color: #e5e5ea;
+        box-shadow: var(--tahoe-float-shadow);
+      }
+
+      .c-term-bar {
+        background: #2c2c2e;
+        border-bottom: 1px solid #3a3a3c;
+        color: #98989d;
+      }
+
+      .c-term-prompt { color: #30d158; }
+      .c-term-dim { color: #98989d; }
+      .c-term-err { color: #ff453a; }
+
+      .c-chip {
+        border: 0;
+        padding: 0.16em 0.62em;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.5;
+      }
+
+      .c-chip--mono {
+        background: var(--tahoe-fill-3);
+        color: var(--c-ink-soft);
+        box-shadow: inset 0 0 0 0.5px var(--tahoe-separator);
+      }
+
+      .c-chip--accent { color: color-mix(in srgb, var(--c-accent) 82%, var(--c-ink)); }
+      .c-chip--ok { color: color-mix(in srgb, var(--c-ok) 68%, var(--c-ink)); }
+      .c-chip--warn { color: color-mix(in srgb, var(--c-warn) 68%, var(--c-ink)); }
+      .c-chip--danger { color: color-mix(in srgb, var(--c-danger) 72%, var(--c-ink)); }
+      .c-chip--sm { padding: 0.05em 0.45em; font-size: 0.6875rem; }
+
+      /* ============================================================
+         19. Tahoe data: tables, stats, bars, meters, timelines
+         ============================================================ */
+      .c-table-wrap {
+        border: 0;
+        border-radius: 12px;
+        background: var(--tahoe-glass-thick);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        box-shadow:
+          0 0 0 0.5px var(--tahoe-separator-strong),
+          var(--tahoe-glass-shadow);
+      }
+
+      .c-table th,
+      .c-table td {
+        border-bottom-color: var(--tahoe-separator);
+      }
+
+      .c-table thead th {
+        background: var(--tahoe-fill-4);
+        color: var(--c-ink-mute);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+        border-bottom-color: var(--tahoe-separator-strong);
+      }
+
+      .c-table tbody tr:hover { background: var(--tahoe-fill-4); }
+
+      .c-stats {
+        border: 0;
+        border-radius: 16px;
+        background: var(--tahoe-glass);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        box-shadow: var(--tahoe-glass-shadow);
+      }
+
+      .c-stat { border-left: 1px solid var(--tahoe-separator); }
+
+      .c-stat-value {
+        font-size: 1.625rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .c-stat-label {
+        margin-top: 0.2rem;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--c-ink-mute);
+      }
+
+      @media (max-width: 48rem) {
+        .c-stat { border-left: 0; border-top: 1px solid var(--tahoe-separator); }
+        .c-stat:first-child { border-top: 0; }
+      }
+
+      .c-bar-track {
+        background: var(--tahoe-fill-2);
+        box-shadow:
+          inset 0 0 0 0.5px var(--tahoe-separator),
+          inset 0 1px 2px rgb(0 0 0 / 0.06);
+      }
+
+      .c-bar-fill {
+        box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.35);
+      }
+
+      .c-meter {
+        background: var(--tahoe-fill-2);
+        box-shadow:
+          inset 0 0 0 0.5px var(--tahoe-separator),
+          inset 0 1px 2px rgb(0 0 0 / 0.06);
+      }
+
+      .c-meter-fill {
+        box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.35);
+      }
+
+      .c-timeline { border-left-color: var(--tahoe-separator-strong); }
+
+      .c-timeline-item::before {
+        border-color: var(--c-accent);
+        background: var(--c-bg);
+        box-shadow: 0 0 0 3px var(--c-accent-soft);
+      }
+
+      .c-compare-pane {
+        border: 0;
+        border-radius: 14px;
+        padding: var(--c-space-4) var(--c-space-5);
+        background: var(--tahoe-glass);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        box-shadow: var(--tahoe-glass-shadow);
+      }
+
+      .c-compare-pane--before {
+        box-shadow:
+          inset 0 0 0 0.5px color-mix(in srgb, var(--c-danger) 28%, transparent),
+          var(--tahoe-glass-shadow);
+      }
+
+      .c-compare-pane--after {
+        box-shadow:
+          inset 0 0 0 0.5px color-mix(in srgb, var(--c-ok) 28%, transparent),
+          var(--tahoe-glass-shadow);
+      }
+
+      .c-compare-label {
+        padding: 2px 8px;
+        border-radius: var(--c-radius-full);
+        background: var(--tahoe-fill-4);
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+      }
+
+      .c-compare-pane--before .c-compare-label {
+        color: color-mix(in srgb, var(--c-danger) 70%, var(--c-ink));
+      }
+
+      .c-compare-pane--after .c-compare-label {
+        color: color-mix(in srgb, var(--c-ok) 68%, var(--c-ink));
+      }
+
+      /* ============================================================
+         20. Tahoe navigation: TOC, rail, crumbs, tabs, pager, top
+         ============================================================ */
+      .c-toc {
+        border: 0;
+        border-radius: 14px;
+        background: var(--tahoe-glass);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        box-shadow: var(--tahoe-glass-shadow);
+      }
+
+      .c-toc-title {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: none;
+        color: var(--c-ink-mute);
+      }
+
+      .c-toc a:hover { color: var(--c-accent); }
+
+      /* Wide layout: the rail is a floating glass sidebar with an accent-filled
+         selection, like a macOS Tahoe sidebar. */
+      @media (min-width: 92rem) {
+        .c-rail-side .c-toc-rail {
+          padding: 12px 10px;
+          border: 0;
+          border-radius: 14px;
+          background: var(--tahoe-glass);
+          -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+          backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+          box-shadow: var(--tahoe-glass-shadow);
+        }
+
+        .c-rail-side .c-toc-rail .c-toc-title {
+          padding-inline: 10px;
+          margin-bottom: 6px;
+          font-size: 0.6875rem;
+          font-weight: 600;
+          color: var(--c-ink-mute);
+        }
+
+        .c-rail-side .c-toc-rail ol {
+          border-left: 0;
+          padding: 0;
+        }
+
+        .c-rail-side .c-toc-rail a {
+          margin-left: 0;
+          padding: 5px 10px;
+          border-left: 0;
+          border-radius: 8px;
+          font-size: var(--c-text-sm);
+          color: var(--c-ink-soft);
+          transition:
+            background-color var(--c-dur) var(--c-ease),
+            color var(--c-dur) var(--c-ease);
+        }
+
+        .c-rail-side .c-toc-rail a:hover {
+          background: var(--tahoe-fill-4);
+          color: var(--c-ink);
+        }
+
+        .c-rail-side .c-toc-rail a.is-active {
+          background: var(--c-accent);
+          color: var(--c-accent-fg);
+          font-weight: 500;
+        }
+
+        .c-rail-side .c-rail-toggle {
+          height: 28px;
+          margin-bottom: 10px;
+          padding: 0 10px;
+          border: 0;
+          border-radius: var(--c-radius-full);
+          background: var(--tahoe-fill-4);
+          color: var(--c-ink-soft);
+          font-size: 0.75rem;
+          font-weight: 500;
+          transition:
+            background-color var(--c-dur) var(--c-ease),
+            color var(--c-dur) var(--c-ease);
+        }
+
+        .c-rail-side .c-rail-toggle:hover {
+          border-color: transparent;
+          background: var(--tahoe-fill-3);
+          color: var(--c-ink);
+        }
+      }
+
+      /* Narrow layout: keep the tick strip, and turn its expanded popup into a
+         floating glass menu. */
+      @media (max-width: 91.99rem) {
+        .c-rail-side .c-toc-rail .c-rail-toggle {
+          border-radius: var(--c-radius-full);
+          background: var(--tahoe-fill-4);
+          color: var(--c-ink-soft);
+        }
+
+        .c-rail-side .c-toc-rail a::after {
+          background: color-mix(in srgb, var(--c-ink-mute) 70%, transparent);
+        }
+
+        .c-rail-side .c-toc-rail a.is-active::after {
+          background: var(--c-accent);
+        }
+
+        .c-rail-side .c-toc-rail:not(.is-collapsed):hover,
+        .c-rail-side .c-toc-rail:not(.is-collapsed):focus-within {
+          border-color: transparent;
+          background: var(--tahoe-glass-thick);
+          -webkit-backdrop-filter: blur(var(--tahoe-menu-blur)) saturate(var(--tahoe-saturate));
+          backdrop-filter: blur(var(--tahoe-menu-blur)) saturate(var(--tahoe-saturate));
+          box-shadow: var(--tahoe-float-shadow);
+        }
+
+        .c-rail-side .c-toc-rail:not(.is-collapsed):hover a.is-active,
+        .c-rail-side .c-toc-rail:not(.is-collapsed):focus-within a.is-active {
+          color: var(--c-accent);
+        }
+      }
+
+      @media (max-width: 91.99rem) and (hover: none) {
+        .c-rail-side .c-toc-rail {
+          border-color: transparent;
+          background: var(--tahoe-glass-thick);
+          -webkit-backdrop-filter: blur(var(--tahoe-menu-blur)) saturate(var(--tahoe-saturate));
+          backdrop-filter: blur(var(--tahoe-menu-blur)) saturate(var(--tahoe-saturate));
+          box-shadow: var(--tahoe-float-shadow);
+        }
+      }
+
+      .c-crumbs { color: var(--c-ink-mute); }
+
+      .c-crumbs > * + *::before {
+        color: var(--c-ink-mute);
+        opacity: 0.55;
+      }
+
+      .c-crumbs a:hover { color: var(--c-accent); }
+
+      /* Segmented control for tabs */
+      .c-tabs-nav {
+        width: fit-content;
+        max-width: 100%;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 2px;
+        padding: 3px;
+        border: 0;
+        border-radius: var(--c-radius-full);
+        background: var(--tahoe-fill-4);
+        box-shadow: inset 0 0 0 0.5px var(--tahoe-separator);
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .c-tabs-nav::-webkit-scrollbar { display: none; }
+
+      .c-tab {
+        height: 28px;
+        margin: 0;
+        padding: 0 12px;
+        border: 0;
+        border-radius: var(--c-radius-full);
+        background: transparent;
+        color: var(--c-ink-mute);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        line-height: 28px;
+        white-space: nowrap;
+        transition:
+          background-color var(--c-dur) var(--c-ease),
+          color var(--c-dur) var(--c-ease),
+          box-shadow var(--c-dur) var(--c-ease);
+      }
+
+      .c-tab:hover {
+        background: var(--tahoe-fill-4);
+        color: var(--c-ink);
+      }
+
+      .c-tab[aria-selected="true"] {
+        border: 0;
+        background: var(--tahoe-glass-selected);
+        color: var(--c-ink);
+        box-shadow: var(--tahoe-glass-shadow-raised);
+      }
+
+      .c-pager-link {
+        border: 0;
+        border-radius: 14px;
+        padding: var(--c-space-4) var(--c-space-5);
+        background: var(--tahoe-glass);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        box-shadow: var(--tahoe-glass-shadow);
+        transition:
+          background-color var(--c-dur) var(--c-ease),
+          box-shadow var(--c-dur) var(--c-ease),
+          transform var(--c-dur) var(--tahoe-spring);
+      }
+
+      .c-pager-link:hover {
+        border-color: transparent;
+        background: var(--tahoe-glass-hover);
+        color: inherit;
+        box-shadow: var(--tahoe-float-shadow);
+        transform: translateY(-1px);
+      }
+
+      .c-pager-dir { letter-spacing: 0.05em; }
+
+      .c-top {
+        border: 0;
+        padding: 6px 12px;
+        background: var(--tahoe-glass-thick);
+        color: var(--c-ink-soft);
+        font-size: 0.75rem;
+        font-weight: 500;
+        box-shadow: var(--tahoe-glass-shadow);
+        -webkit-backdrop-filter: blur(var(--tahoe-menu-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-menu-blur)) saturate(var(--tahoe-saturate));
+        transition:
+          background-color var(--c-dur) var(--c-ease),
+          color var(--c-dur) var(--c-ease),
+          transform var(--c-dur) var(--tahoe-spring);
+      }
+
+      .c-top:hover {
+        border-color: transparent;
+        background: var(--tahoe-glass-hover);
+        color: var(--c-ink);
+        transform: translateY(-1px);
+      }
+
+      /* ============================================================
+         21. Tahoe interaction: accordion, dialog, dropdown, tooltip, filter
+         ============================================================ */
+      .c-acc {
+        border: 0;
+        border-radius: 12px;
+        background: var(--tahoe-glass);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        box-shadow: var(--tahoe-glass-shadow);
+      }
+
+      .c-acc > summary {
+        padding: 10px 14px;
+        font-size: var(--c-text-sm);
+        font-weight: 600;
+        color: var(--c-ink);
+        transition: background-color var(--c-dur) var(--c-ease);
+      }
+
+      .c-acc > summary:hover { background: var(--tahoe-fill-4); }
+
+      .c-acc > summary:focus-visible {
+        outline-offset: -2px;
+        border-radius: 10px;
+      }
+
+      .c-acc > summary::after {
+        border-color: var(--c-ink-mute);
+        transition: transform var(--c-dur) var(--tahoe-ease);
+      }
+
+      .c-acc[open] > summary { border-bottom: 1px solid var(--tahoe-separator); }
+      .c-acc-body { padding: 12px 14px; }
+
+      .c-dialog {
+        border: 0;
+        border-radius: 16px;
+        background: var(--tahoe-glass-sheet);
+        color: var(--c-ink);
+        box-shadow: var(--tahoe-float-shadow);
+        -webkit-backdrop-filter: blur(var(--tahoe-sheet-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-sheet-blur)) saturate(var(--tahoe-saturate));
+        overflow: hidden;
+      }
+
+      .c-dialog[open] {
+        animation: tahoe-sheet var(--c-dur-slow) var(--tahoe-spring);
+      }
+
+      .c-dialog::backdrop { background: rgb(0 0 0 / 0.16); }
+      [data-theme="dark"] .c-dialog::backdrop { background: rgb(0 0 0 / 0.32); }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) .c-dialog::backdrop { background: rgb(0 0 0 / 0.32); }
+      }
+
+      .c-dialog-head {
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--tahoe-separator);
+      }
+
+      .c-dialog-title {
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .c-dialog-body { padding: 20px; }
+
+      .c-drop > summary {
+        padding: 6px 12px;
+        border: 0;
+        border-radius: var(--c-radius-full);
+        background: var(--tahoe-glass);
+        color: var(--c-ink);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        box-shadow: var(--tahoe-glass-shadow-raised);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        transition:
+          background-color var(--c-dur) var(--c-ease),
+          box-shadow var(--c-dur) var(--c-ease),
+          transform var(--c-dur) var(--tahoe-spring);
+      }
+
+      .c-drop > summary:hover { background: var(--tahoe-glass-hover); }
+      .c-drop > summary:active { transform: scale(0.97); }
+      .c-drop[open] > summary { background: var(--tahoe-glass-hover); }
+
+      .c-drop-body {
+        padding: 5px;
+        border: 0;
+        border-radius: 12.5px;
+        background: var(--tahoe-glass-thick);
+        -webkit-backdrop-filter: blur(var(--tahoe-menu-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-menu-blur)) saturate(var(--tahoe-saturate));
+        box-shadow: var(--tahoe-float-shadow);
+        transform-origin: top left;
+        animation: tahoe-pop var(--c-dur) var(--c-ease);
+      }
+
+      .c-drop--right .c-drop-body { transform-origin: top right; }
+
+      .c-drop-item {
+        padding: 5px 10px;
+        border-radius: 8px;
+        color: var(--c-ink-soft);
+        font-size: 0.8125rem;
+        transition:
+          background-color 0.12s var(--c-ease),
+          color 0.12s var(--c-ease);
+      }
+
+      .c-drop-item:hover,
+      .c-drop-item:focus-visible {
+        background: var(--c-accent);
+        color: var(--c-accent-fg);
+        outline: none;
+      }
+
+      [data-tip]:hover::after,
+      [data-tip]:focus-visible::after {
+        padding: 0.32em 0.58em;
+        border-radius: 6px;
+        background: var(--tahoe-glass-thick);
+        color: var(--c-ink);
+        font-weight: 500;
+        box-shadow: var(--tahoe-glass-shadow);
+        -webkit-backdrop-filter: blur(20px) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(20px) saturate(var(--tahoe-saturate));
+      }
+
+      .c-filter {
+        padding: 7px 14px;
+        border: 0;
+        border-radius: var(--c-radius-full);
+        background: var(--tahoe-form-field);
+        color: var(--c-ink);
+        font-size: 0.8125rem;
+        box-shadow:
+          inset 0 0 0 0.5px var(--tahoe-separator-strong),
+          inset 0 0.5px 1px rgb(0 0 0 / 0.04);
+        transition: box-shadow var(--c-dur) var(--c-ease);
+      }
+
+      .c-filter::placeholder { color: var(--c-ink-mute); }
+
+      .c-filter:hover {
+        box-shadow:
+          inset 0 0 0 0.5px var(--tahoe-separator-strong),
+          inset 0 0.5px 1px rgb(0 0 0 / 0.06);
+      }
+
+      .c-filter:focus-visible {
+        outline: none;
+        box-shadow:
+          inset 0 0 0 0.5px var(--c-accent),
+          0 0 0 3.5px color-mix(in srgb, var(--c-accent) 32%, transparent);
+      }
+
+      .c-filter-item {
+        border: 0;
+        border-radius: 10px;
+        padding: 9px 13px;
+        background: var(--tahoe-glass);
+        font-size: var(--c-text-sm);
+        box-shadow: var(--tahoe-glass-shadow-raised);
+      }
+
+      /* ============================================================
+         22. Tahoe forms
+         ============================================================ */
+      .c-label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+
+      .c-input,
+      .c-select,
+      .c-textarea {
+        padding: 0.55rem 0.75rem;
+        border: 0;
+        border-radius: 8px;
+        background: var(--tahoe-form-field);
+        color: var(--c-ink);
+        font-size: var(--c-text-sm);
+        box-shadow:
+          inset 0 0 0 0.5px var(--tahoe-separator-strong),
+          inset 0 0.5px 1px rgb(0 0 0 / 0.04);
+        transition:
+          background-color var(--c-dur) var(--c-ease),
+          box-shadow var(--c-dur) var(--c-ease);
+      }
+
+      .c-select {
+        border-radius: var(--c-radius-full);
+        padding-inline: 0.9rem 1.1rem;
+      }
+
+      .c-input::placeholder,
+      .c-textarea::placeholder { color: var(--c-ink-mute); }
+
+      .c-input:hover,
+      .c-select:hover,
+      .c-textarea:hover {
+        box-shadow:
+          inset 0 0 0 0.5px var(--tahoe-separator-strong),
+          inset 0 0.5px 1px rgb(0 0 0 / 0.06);
+      }
+
+      .c-input:focus-visible,
+      .c-select:focus-visible,
+      .c-textarea:focus-visible {
+        outline: none;
+        border-color: transparent;
+        box-shadow:
+          inset 0 0 0 0.5px var(--c-accent),
+          0 0 0 3.5px color-mix(in srgb, var(--c-accent) 32%, transparent);
+      }
+
+      .c-hint {
+        font-size: 0.71875rem;
+        line-height: 1.4;
+        color: var(--c-ink-mute);
+      }
+
+      .c-hint--error { color: color-mix(in srgb, var(--c-danger) 75%, var(--c-ink)); }
+
+      .c-field--error .c-input,
+      .c-field--error .c-select,
+      .c-field--error .c-textarea {
+        border-color: transparent;
+        box-shadow:
+          inset 0 0 0 0.5px var(--c-danger),
+          0 0 0 3px color-mix(in srgb, var(--c-danger) 22%, transparent);
+      }
+
+      .c-check,
+      .c-radio {
+        gap: 8px;
+        font-size: var(--c-text-sm);
+      }
+
+      .c-check input,
+      .c-radio input {
+        width: 1.05rem;
+        height: 1.05rem;
+        accent-color: var(--c-accent);
+      }
+
+      .c-btn {
+        padding: 6px 14px;
+        border: 0;
+        border-radius: var(--c-radius-full);
+        background: var(--tahoe-glass);
+        color: var(--c-ink);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        box-shadow: var(--tahoe-glass-shadow-raised);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        transition:
+          background-color var(--c-dur) var(--c-ease),
+          box-shadow var(--c-dur) var(--c-ease),
+          transform 0.35s var(--tahoe-spring);
+      }
+
+      .c-btn:hover {
+        background: var(--tahoe-glass-hover);
+      }
+
+      .c-btn:active { transform: scale(0.97); }
+
+      .c-btn--primary {
+        background-color: var(--c-accent);
+        color: var(--c-accent-fg);
+        box-shadow:
+          inset 0 0.5px 0 rgb(255 255 255 / 0.35),
+          0 0 0 0.5px color-mix(in srgb, var(--c-accent) 70%, black),
+          0 1px 2px rgb(0 0 0 / 0.14);
+      }
+
+      .c-btn--primary:hover {
+        background-color: var(--c-accent-hover);
+      }
+
+      .c-btn--ghost {
+        background: transparent;
+        color: var(--c-accent);
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+
+      .c-btn--ghost:hover {
+        background: var(--tahoe-fill-4);
+        color: var(--c-accent-hover);
+      }
+
+      .c-btn--danger {
+        background-color: var(--c-danger);
+        color: #ffffff;
+        box-shadow:
+          inset 0 0.5px 0 rgb(255 255 255 / 0.3),
+          0 1px 2px rgb(0 0 0 / 0.14);
+      }
+
+      .c-btn--danger:hover {
+        background-color: color-mix(in srgb, var(--c-danger) 86%, var(--c-ink));
+      }
+
+      .c-btn--sm {
+        padding: 4px 10px;
+        font-size: 0.75rem;
+      }
+
+      /* ============================================================
+         23. Tahoe media
+         ============================================================ */
+      .c-figure figcaption {
+        font-size: var(--c-text-sm);
+        color: var(--c-ink-mute);
+      }
+
+      .c-shot {
+        border: 0;
+        border-radius: 16px;
+        background: var(--tahoe-glass-thick);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        box-shadow:
+          0 0 0 0.5px var(--tahoe-separator-strong),
+          var(--tahoe-glass-shadow);
+      }
+
+      .c-shot-bar {
+        background: var(--tahoe-fill-4);
+        border-bottom: 1px solid var(--tahoe-separator);
+      }
+
+      .c-shot-dots { gap: 6px; }
+
+      .c-shot-dots i {
+        width: 10px;
+        height: 10px;
+        box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.14);
+      }
+
+      .c-shot-dots i:nth-child(1) { background: #ff5f57; }
+      .c-shot-dots i:nth-child(2) { background: #febc2e; }
+      .c-shot-dots i:nth-child(3) { background: #28c840; }
+
+      .c-shot-body {
+        background: color-mix(in srgb, var(--c-bg-elev) 86%, transparent);
+      }
+
+      .c-gallery img {
+        border: 0;
+        border-radius: 12px;
+        box-shadow:
+          0 0 0 0.5px var(--tahoe-separator-strong),
+          var(--tahoe-glass-shadow-raised);
+      }
+
+      .c-avatar {
+        border: 0;
+        box-shadow:
+          0 0 0 0.5px var(--tahoe-separator-strong),
+          0 1px 3px rgb(0 0 0 / 0.16);
+      }
+
+      .c-video {
+        border: 0;
+        border-radius: 16px;
+        background: var(--tahoe-bg-alt);
+        box-shadow:
+          0 0 0 0.5px var(--tahoe-separator-strong),
+          var(--tahoe-glass-shadow);
+      }
+
+      /* ============================================================
+         24. Tahoe motion, decks, theme toggle
+         ============================================================ */
+      .js .c-reveal {
+        transition-duration: var(--c-dur-slow);
+        transition-timing-function: var(--tahoe-ease);
+      }
+
+      .c-deck-progress {
+        background: var(--c-accent);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--c-accent) 55%, transparent);
+      }
+
+      .c-theme-toggle {
+        top: 14px;
+        right: 14px;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        background: var(--tahoe-glass-thick);
+        color: var(--c-ink-soft);
+        -webkit-backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        backdrop-filter: blur(var(--tahoe-glass-blur)) saturate(var(--tahoe-saturate));
+        box-shadow: var(--tahoe-glass-shadow);
+        transition:
+          background-color var(--c-dur) var(--c-ease),
+          color var(--c-dur) var(--c-ease),
+          transform 0.35s var(--tahoe-spring);
+      }
+
+      .c-theme-toggle:hover {
+        border-color: transparent;
+        background: var(--tahoe-glass-hover);
+        color: var(--c-ink);
+        transform: scale(1.04);
+      }
+
+      .c-theme-toggle:active { transform: scale(0.94); }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) .c-theme-toggle .c-icon-sun { display: block; }
+        :root:not([data-theme]) .c-theme-toggle .c-icon-moon { display: none; }
+      }
+
+      @keyframes tahoe-pop {
+        from { opacity: 0; transform: scale(0.96); }
+      }
+
+      @keyframes tahoe-sheet {
+        from { opacity: 0; transform: scale(0.97) translateY(6px); }
+      }
+
+      /* ============================================================
+         25. Accessibility preferences
+         ============================================================ */
+      @media (prefers-reduced-transparency: reduce) {
+        :root {
+          --tahoe-glass: rgb(255 255 255 / 0.92);
+          --tahoe-glass-hover: rgb(255 255 255 / 0.96);
+          --tahoe-glass-thick: rgb(250 250 252 / 0.96);
+          --tahoe-glass-sheet: rgb(248 248 250 / 0.98);
+        }
+
+        [data-theme="dark"] {
+          --tahoe-glass: rgb(44 44 48 / 0.94);
+          --tahoe-glass-hover: rgb(54 54 59 / 0.96);
+          --tahoe-glass-thick: rgb(40 40 44 / 0.96);
+          --tahoe-glass-sheet: rgb(34 34 37 / 0.98);
+        }
+      }
+
+      @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
+        :root:not([data-theme]) {
+          --tahoe-glass: rgb(44 44 48 / 0.94);
+          --tahoe-glass-hover: rgb(54 54 59 / 0.96);
+          --tahoe-glass-thick: rgb(40 40 44 / 0.96);
+          --tahoe-glass-sheet: rgb(34 34 37 / 0.98);
+        }
+      }
+
+      /* ============================================================
+         26. Print
          ============================================================ */
       @media print {
         :root { --c-bg: #fff; --c-bg-elev: #fff; }
@@ -1865,6 +3285,33 @@
         .c-table-wrap,
         .c-callout,
         .c-acc { break-inside: avoid; }
+
+        body {
+          background: #ffffff !important;
+        }
+
+        .c-card,
+        .c-callout,
+        .c-verdict,
+        .c-quote,
+        .c-codeblock,
+        .c-diff,
+        .c-table-wrap,
+        .c-stats,
+        .c-toc,
+        .c-acc,
+        .c-pager-link,
+        .c-compare-pane,
+        .c-shot,
+        .c-filter-item,
+        .c-dialog {
+          background: #ffffff !important;
+          box-shadow: none !important;
+          -webkit-backdrop-filter: none !important;
+          backdrop-filter: none !important;
+        }
+
+        .c-term { box-shadow: none !important; }
       }
     </style>
   </head>
